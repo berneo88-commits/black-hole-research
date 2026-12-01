@@ -1,0 +1,13 @@
+{
+ "source": "Black_Hole_Research_2026-12-01.md",
+ "source_sha256": "6efa32b5a8d717ec112fdf7d39c2f86433fc6dba0c29936eae6d1c8860d1e710",
+ "pdf": "Black_Hole_Research_2026-12-01.pdf",
+ "pdf_sha256": "b25142bbb1a1585df6e0496db44a7f38b19529438c18e56ed0c43f2fcf0590cc",
+ "figures": [
+  "fig1_thermo.png",
+  "fig2_page.png",
+  "fig3_page_formula.png"
+ ],
+ "built": "2026-12-01T12:03:05Z",
+ "builder": "build_bh_pdf.py (reportlab platypus)"
+}

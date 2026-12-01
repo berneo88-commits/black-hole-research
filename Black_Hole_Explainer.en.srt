@@ -1,0 +1,123 @@
+1
+00:00:00,240 --> 00:00:04,610
+If a black hole traps light, why do we draw it with luminous rings?
+
+2
+00:00:04,610 --> 00:00:09,403
+The answer starts with glowing gas, and ends with a proof you can run yourself.
+
+3
+00:00:10,448 --> 00:00:15,410
+The bright band represents hot plasma orbiting outside the black hole.
+
+4
+00:00:15,410 --> 00:00:19,998
+Gravity bends light from the far side of that same disk toward us.
+
+5
+00:00:19,998 --> 00:00:23,568
+That is why it can appear as an arc above the dark center.
+
+6
+00:00:24,615 --> 00:00:27,284
+The dark region represents the shadow.
+
+7
+00:00:27,284 --> 00:00:31,098
+Many light paths traced back through it end at the black hole.
+
+8
+00:00:31,098 --> 00:00:36,201
+The event horizon is the boundary beyond which signals cannot escape.
+
+9
+00:00:36,201 --> 00:00:38,740
+The shadow looks larger than the horizon.
+
+10
+00:00:38,740 --> 00:00:43,134
+This is an artist's illustration generated with GPT Image.
+
+11
+00:00:44,157 --> 00:00:47,882
+Now take a black hole with zero spin and zero charge.
+
+12
+00:00:47,882 --> 00:00:52,380
+Its horizon radius is two G M over C squared.
+
+13
+00:00:52,380 --> 00:00:57,161
+For ten solar masses, that's about twenty nine and a half kilometers.
+
+14
+00:00:57,161 --> 00:00:59,905
+That number describes the horizon radius.
+
+15
+00:00:59,905 --> 00:01:03,372
+You cannot read it off the bright ring in this artwork.
+
+16
+00:01:04,407 --> 00:01:07,179
+Set the physical constants to one.
+
+17
+00:01:07,179 --> 00:01:13,442
+The horizon radius becomes two M, and the spherical area becomes sixteen pi M squared.
+
+18
+00:01:13,442 --> 00:01:18,351
+Bekenstein and Hawking's entropy formula gives one quarter of that area.
+
+19
+00:01:18,351 --> 00:01:23,970
+Hawking's temperature formula goes the other way: double the mass, and the temperature halves.
+
+20
+00:01:24,990 --> 00:01:27,839
+Multiply twice the temperature by the entropy.
+
+21
+00:01:27,839 --> 00:01:32,981
+Pi cancels, one factor of mass cancels, and the result is M.
+
+22
+00:01:32,981 --> 00:01:35,919
+This is the Schwarzschild case of the Smarr relation.
+
+23
+00:01:36,948 --> 00:01:39,050
+Here is the actual Lean proof.
+
+24
+00:01:39,050 --> 00:01:41,820
+Unfold substitutes the definitions.
+
+25
+00:01:41,820 --> 00:01:46,691
+Field simp clears the denominators using the nonzero mass assumption.
+
+26
+00:01:46,691 --> 00:01:49,720
+Ring checks the remaining polynomial identity.
+
+27
+00:01:49,720 --> 00:01:55,931
+The Lean kernel accepted all three algebraic results, with no unfinished proofs.
+
+28
+00:01:56,948 --> 00:01:59,861
+The light explains why the ring is visible.
+
+29
+00:01:59,861 --> 00:02:03,624
+The Schwarzschild model supplies the physical formulas.
+
+30
+00:02:03,624 --> 00:02:06,227
+Lean checks what follows from those formulas.
+
+31
+00:02:06,227 --> 00:02:09,088
+The proof and sources are linked in the description.
