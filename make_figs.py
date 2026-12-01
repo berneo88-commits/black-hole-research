@@ -85,3 +85,35 @@ ax.legend(fontsize=8, frameon=False, loc="upper left")
 fig.tight_layout()
 fig.savefig("fig3_page_formula.png", dpi=200)
 print("fig3_page_formula.png")
+
+# ---- Fig 4: temperature crossover and idealized mass loss -------------------
+from evaporation_check import (
+    CMB_TEMPERATURE,
+    SOLAR_MASS,
+    crossover_mass,
+    mass_fraction,
+    temperature,
+)
+
+mass = np.logspace(3, 40, 650)
+elapsed = np.linspace(0, 0.999, 600)
+remaining = mass_fraction(elapsed)
+
+fig, ax = plt.subplots(1, 2, figsize=(11.0, 3.9))
+ax[0].loglog(mass, temperature(mass), lw=2, color="#8a2b1f")
+ax[0].axhline(CMB_TEMPERATURE, color="#555", ls=":", lw=1, label="Present CMB: 2.725 K")
+ax[0].scatter(crossover_mass(CMB_TEMPERATURE), CMB_TEMPERATURE, color="#8a2b1f", zorder=4)
+ax[0].scatter(SOLAR_MASS, temperature(SOLAR_MASS), color="#1f4e8a", zorder=4, label="One solar mass")
+ax[0].set(xlabel="Mass (kg)", ylabel="Hawking temperature (K)", title="Smaller black holes are hotter")
+ax[0].legend(fontsize=8, loc="upper right")
+
+ax[1].plot(elapsed, remaining, lw=2, color="#1f4e8a", label="Mass / initial mass")
+ax[1].plot(elapsed, 1 / remaining, lw=2, ls="--", color="#8a2b1f", label="Temperature / initial temperature")
+ax[1].set(xlabel="Fraction of idealized lifetime elapsed", ylabel="Relative to initial value",
+          title="Idealized mass loss and heating", yscale="log")
+ax[1].legend(fontsize=8, loc="upper left")
+for panel in ax:
+    panel.grid(True, which="both", alpha=0.22)
+fig.tight_layout()
+fig.savefig("fig4_evaporation.png", dpi=200)
+print("fig4_evaporation.png")

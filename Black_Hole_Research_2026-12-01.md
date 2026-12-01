@@ -2,7 +2,7 @@
 
 **Research by Brotherhood Labs. Research by DeepSeek. Video by Codex.**
 
-This explainer surveys established results and reproduces two of them: three algebraic identities for a Schwarzschild black hole checked in Lean, and a numerical test of the mean entanglement entropy of Haar-random quantum states.
+This explainer surveys established results and reproduces two of them: three algebraic identities for a Schwarzschild black hole checked in Lean, and a numerical test of the mean entanglement entropy of Haar-random quantum states. It also works through a simplified evaporation model and explains where its predictions stop.
 
 ## 1. Classical theorems and semiclassical predictions
 
@@ -149,6 +149,58 @@ Every sample mean lies within two estimated standard errors of the analytic mean
 ![Fig. 3 - Page's formula vs simulation. The line is the analytic average over Haar-random states; the points are 200-state sample means with standard errors. Figure shows the four equal-dimension cases.](fig3_page_formula.png)
 
 The computation checks agreement with the known finite-dimensional expectation at six dimension pairs. Each case samples quantum states at fixed dimensions. An evaporation model would also need dynamics and a physical account of how the radiation couples to the remaining black hole.
+
+## 10. How black holes grow and merge
+
+Far from a black hole, its mass largely determines the strength of its gravitational pull. A star can stay in orbit, as observations of S-stars around Sgr A* show. Matter can fall directly on a capture trajectory. In an accretion disk, interactions transfer angular momentum outward so some matter can spiral inward. The bright disk is powered by the energy released outside the horizon.
+
+A compact binary loses orbital energy to gravitational waves as it spirals inward. Other processes, including dynamical friction, can help bring massive objects together at larger separations. In GW150914, black holes with inferred masses of about 36 and 29 solar masses merged to form a remnant of about 62 solar masses. The gravitational waves carried energy equivalent to roughly three solar masses. [LIGO–Virgo discovery paper](https://doi.org/10.1103/PhysRevLett.116.061102)
+
+The remnant rings down toward a stationary rotating black hole. A binary black hole in vacuum has no matter to eject. In a gas-rich environment the surrounding matter may produce a flare. No confirmed electromagnetic counterpart was found for GW150914. A flare associated with GW190521 was proposed as a candidate. [GW150914 follow-up](https://doi.org/10.3847/2041-8205/829/2/L28) · [GW190521 candidate](https://arxiv.org/abs/2006.14122)
+
+## 11. Mergers, stars and the long-term fate of black holes
+
+| Event | What happens |
+|---|---|
+| Black hole–black hole merger in vacuum | The remnant forms and settles while emitting gravitational waves. |
+| Neutron star–black hole merger | If the neutron star is disrupted outside the horizon, some matter can escape and power a kilonova. Direct capture can leave little observable ejecta. |
+| Gas-rich galaxy merger | Gas can compress and form many stars if it cools and fragments. Heating or removal of gas can suppress star formation. |
+
+The first confirmed neutron star–black hole mergers, GW200105 and GW200115, had no detected electromagnetic counterpart. This illustrates why matter-rich progenitors alone do not guarantee a luminous transient. [LIGO–Virgo–KAGRA observations](https://ligo.org/detections/gw200105-gw200115/)
+
+Black hole growth depends on the supply of matter and companions. In long-term cosmological scenarios, the supply dwindles and the cosmic background cools. A sufficiently isolated black hole then loses mass through Hawking radiation. [Adams and Laughlin, long-term evolution of astrophysical objects](https://arxiv.org/abs/astro-ph/9701131)
+
+## 12. Why a black hole heats up as it evaporates
+
+A black hole with the Sun’s mass has a Hawking temperature of only about 6.17 × 10⁻⁸ K. In an idealized thermal bath at today’s cosmic microwave background temperature of 2.725 K, a Schwarzschild black hole of roughly 4.50 × 10²² kg would be at the crossover between net absorption and net emission. For a one-solar-mass black hole, the background must fall to about 6.17 × 10⁻⁸ K, assuming its mass stays close to one solar mass and other incoming radiation and matter are negligible.
+
+### The model
+
+The Hawking temperature applies to a Schwarzschild black hole. For the power estimate, apply the Stefan–Boltzmann law to the horizon area as if it were a perfect blackbody. Integrating the resulting loss of mass-energy in vacuum gives the idealized lifetime and the remaining mass at time t.
+
+```text
+T(M)    = ℏ c³ / (8π G M k_B)
+P(M)    = ℏ c⁶ / (15360π G² M²)
+τ(M₀)   = 5120π G² M₀³ / (ℏ c⁴)
+M(t)    = M₀ (1 − t/τ)^(1/3)
+```
+
+More detailed emission calculations use transmission probabilities called greybody factors and account for the particle species available at each temperature. Those effects change the predicted power and lifetime. [Hawking’s radiation calculation](https://doi.org/10.1007/BF02345020) · [Page’s emission-rate calculation](https://doi.org/10.1103/PhysRevD.13.198)
+
+| Example | Mass (kg) | Hawking temperature (K) | Idealized power (W) | Idealized vacuum lifetime (years) |
+|---|---:|---:|---:|---:|
+| One solar mass | 1.99 × 10³⁰ | 6.17 × 10⁻⁸ | 9.00 × 10⁻²⁹ | 2.10 × 10⁶⁷ |
+| Intermediate mass | 1.99 × 10³³ | 6.17 × 10⁻¹¹ | 9.00 × 10⁻³⁵ | 2.10 × 10⁷⁶ |
+| Supermassive | 1.99 × 10³⁹ | 6.17 × 10⁻¹⁷ | 9.00 × 10⁻⁴⁷ | 2.10 × 10⁹⁴ |
+| Hypothetical primordial | 1.00 × 10¹¹ | 1.23 × 10¹² | 3.56 × 10¹⁰ | 2.67 × 10⁹ |
+
+Within this model, halving the mass doubles the temperature and quadruples the power. At half the original mass, one-eighth of the model lifetime remains. The black hole has negative heat capacity because its temperature increases as its mass-energy decreases.
+
+![Fig. 4 - Left: Schwarzschild temperature with the present CMB crossover and one-solar-mass markers. Right: the idealized vacuum model through 99.9% of its lifetime.](fig4_evaporation.png)
+
+### Where the calculation stops
+
+Extrapolating the model toward zero mass makes the temperature and power diverge. Near the Planck scale, the semiclassical description loses reliability. The increasing power earlier in evaporation therefore gives no reliable prediction of a final burst. Whether the black hole evaporates completely or leaves a remnant remains open, as does the full account of how quantum information is preserved. [Semiclassical treatment of the endpoint](https://escholarship.org/uc/item/22v9z9n0)
 
 ## References
 

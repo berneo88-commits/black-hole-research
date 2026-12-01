@@ -32,15 +32,20 @@ def sha(path):
     return h.hexdigest()
 
 
-SAFE = {"ℓ": "l", "ℏ": "h", "☉": "sun", "⊙": "sun", "→": "-&gt;",
-        "⁻⁸": "^-8", "⁻⁷": "^-7", "⁻⁶": "^-6", "⁻⁵": "^-5", "⁻⁴": "^-4",
-        "⁻³": "^-3", "⁻²": "^-2", "⁻¹": "^-1", "⁰": "^0", "¹": "^1", "²": "^2",
-        "³": "^3", "⁴": "^4", "⁵": "^5", "⁶": "^6", "⁷": "^7", "⁸": "^8", "⁹": "^9", "ℝ": "R", "ℚ": "Q", "ℤ": "Z", "⊗": " (x) ", "≈": "~", "≤": "<=", "≥": ">="}
+SAFE = {
+    "ℓ": "l", "ℏ": "hbar", "☉": "sun", "⊙": "sun", "→": "-&gt;",
+    "ℝ": "R", "ℚ": "Q", "ℤ": "Z", "⊗": " (x) ", "≈": "~",
+    "≤": "<=", "≥": ">=",
+}
+SUPERSCRIPTS = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
+SUBSCRIPTS = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 
 
 def safe(s):
-    for k, v in SAFE.items():
-        s = s.replace(k, v)
+    s = re.sub(r"[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), s)
+    s = re.sub(r"[₀₁₂₃₄₅₆₇₈₉]+", lambda m: "_" + m.group(0).translate(SUBSCRIPTS), s)
+    for source, replacement in SAFE.items():
+        s = s.replace(source, replacement)
     return s
 
 
@@ -229,7 +234,7 @@ def build():
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
     man = {"source": os.path.basename(NOTE), "source_sha256": sha(NOTE), "pdf": os.path.basename(PDF),
-           "pdf_sha256": sha(PDF), "figures": ["fig1_thermo.png", "fig2_page.png", "fig3_page_formula.png"],
+           "pdf_sha256": sha(PDF), "figures": ["fig1_thermo.png", "fig2_page.png", "fig3_page_formula.png", "fig4_evaporation.png"],
            "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "builder": "build_bh_pdf.py (reportlab platypus)"}
     json.dump(man, open(MANIFEST, "w"), indent=1)
